@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talk to Rahul | Ontario Mortgage Agent | When the Bank Says No — Rahul Says Yes</title>
+<meta name="description" content="Ontario Mortgage Agent Rahul Kambhampati specializes in Private Mortgages, Second Mortgages, Debt Consolidation, Reverse Mortgages and Renewals. Fast approvals. All credit welcome.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Literata:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════
+   RESET + ROOT
+═══════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #0F0F0F;
+  --gold:      #C9A84C;
+  --gold2:     #A8873A;
+  --gold-lt:   #E8C96A;
+  --cream:     #F7F3EC;
+  --cream2:    #EDE8DF;
+  --white:     #FFFFFF;
+  --muted:     #7A7068;
+  --border:    #DDD8CF;
+  --text:      #2A2520;
+
+  /* Layout tokens — change once, applies everywhere */
+  --topbar-h:  44px;
+  --nav-h:     76px;
+  --max-w:     1140px;
+  --pad-x:     48px;
+  --pad-y:     96px;
+  --gap-col:   60px;   /* consistent column gap */
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ── Shared container ── */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+/* ═══════════════════════════════
+   TOP BAR
+═══════════════════════════════ */
+.topbar {
+  height: var(--topbar-h);
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--pad-x);
+  position: sticky; top: 0; z-index: 900;
+}
+.topbar-left {
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,.42); letter-spacing: .4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.topbar-right { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
+.topbar-phone {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 700;
+  color: var(--gold-lt); text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+  transition: color .2s;
+}
+.topbar-phone:hover { color: #fff; }
+.topbar-ig {
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,.38); text-decoration: none;
+  transition: color .2s;
+}
+.topbar-ig:hover { color: var(--gold-lt); }
+.topbar-sep {
+  color: rgba(255,255,255,.18);
+  font-size: 13px;
+}
+.topbar-lic {
+  font-size: 11px; font-weight: 600;
+  color: rgba(255,255,255,.35);
+  letter-spacing: 1px;
+}
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+nav {
+  height: var(--nav-h);
+  background: var(--cream);
+  padding: 0 var(--pad-x);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky;
+  top: var(--topbar-h);   /* sits right below topbar */
+  z-index: 800;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 16px rgba(15,15,15,.06);
+  transition: height .3s;
+}
+.nav-logo { display: flex; flex-direction: column; text-decoration: none; gap: 2px; }
+.nav-logo-main {
+  font-family: 'Syne', sans-serif;
+  font-size: 21px; font-weight: 800;
+  color: var(--ink); letter-spacing: -.4px; line-height: 1;
+}
+.nav-logo-main span { color: var(--gold); }
+.nav-logo-sub {
+  font-size: 9px; font-weight: 500; color: var(--muted);
+  letter-spacing: 2.5px; text-transform: uppercase;
+}
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  text-decoration: none; transition: color .2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-btn {
+  background: var(--ink); color: var(--cream);
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: .5px; padding: 12px 28px; border-radius: 6px;
+  text-decoration: none; transition: all .2s; border: none; cursor: pointer;
+}
+.nav-btn:hover { background: var(--gold); color: var(--ink); }
+
+/* ═══════════════════════════════
+   HERO — FULL SPLIT, NO MAX-WIDTH
+═══════════════════════════════ */
+#hero {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  min-height: calc(100vh - var(--topbar-h) - var(--nav-h));
+}
+.hero-left {
+  background: var(--ink);
+  padding: var(--pad-y) var(--pad-x);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-left::before {
+  content: ''; position: absolute;
+  top: -120px; left: -120px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+  background-size: 40px 40px; pointer-events: none;
+}
+/* constrain hero text so it doesn't stretch too wide */
+.hero-text-inner { max-width: 580px; position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow-line { width: 28px; height: 2px; background: var(--gold); flex-shrink: 0; }
+.hero-eyebrow-txt {
+  font-size: 11px; font-weight: 600; color: rgba(255,255,255,.4);
+  letter-spacing: 3px; text-transform: uppercase;
+}
+
+.hero-h1 {
+  font-family: 'Literata', serif;
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 700; color: var(--cream);
+  line-height: 1.06; letter-spacing: -.5px;
+  margin-bottom: 22px;
+}
+.hero-h1 .gold { color: var(--gold); }
+.hero-h1 .italic { font-style: italic; }
+
+.hero-tagline {
+  font-size: 16px; font-weight: 400;
+  color: rgba(255,255,255,.45); line-height: 1.75;
+  margin-bottom: 36px; max-width: 460px;
+}
+.hero-tagline strong { color: rgba(255,255,255,.75); font-weight: 600; }
+
+.trust-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 40px; max-width: 460px;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  border-left: 2px solid var(--gold);
+  border-radius: 4px;
+}
+.trust-item .ico { font-size: 15px; flex-shrink: 0; }
+.trust-item .txt {
+  font-size: 11.5px; font-weight: 500;
+  color: rgba(255,255,255,.6); line-height: 1.4;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+.btn-gold {
+  background: var(--gold); color: var(--ink);
+  font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800;
+  letter-spacing: .3px; padding: 15px 34px; border-radius: 6px;
+  text-decoration: none; transition: all .2s; border: none; cursor: pointer;
+  display: inline-block;
+}
+.btn-gold:hover {
+  background: var(--gold-lt); transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(201,168,76,.3);
+}
+.btn-ghost {
+  background: transparent; color: rgba(255,255,255,.6);
+  font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600;
+  letter-spacing: .3px; padding: 14px 28px; border-radius: 6px;
+  text-decoration: none; transition: all .2s;
+  border: 1px solid rgba(255,255,255,.15);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+
+/* HERO RIGHT — FORM PANEL */
+.hero-right {
+  background: var(--cream2);
+  border-left: 1px solid var(--border);
+  padding: 56px 44px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.form-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 800;
+  color: var(--ink); letter-spacing: -.4px; margin-bottom: 4px;
+}
+.form-card-sub {
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 24px; line-height: 1.5;
+}
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block; font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px;
+}
+.form-input, .form-select {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid var(--border); border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 400; color: var(--text);
+  background: #fff; transition: border-color .2s; outline: none;
+  appearance: none; -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus { border-color: var(--gold); }
+.form-select { cursor: pointer; }
+.form-submit {
+  width: 100%; background: var(--ink); color: #fff;
+  font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: .5px; padding: 15px; border-radius: 6px;
+  border: none; cursor: pointer; transition: all .2s; margin-top: 6px;
+}
+.form-submit:hover { background: var(--gold); color: var(--ink); transform: translateY(-1px); }
+.form-privacy {
+  font-size: 10.5px; color: var(--muted);
+  text-align: center; margin-top: 10px; line-height: 1.6;
+}
+
+/* ═══════════════════════════════
+   GOLD STATS BAR (edge-to-edge)
+═══════════════════════════════ */
+.gold-bar {
+  background: var(--gold);
+  padding: 0 var(--pad-x);
+}
+.gold-bar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 28px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 20px; flex-wrap: wrap;
+}
+.gstat { text-align: center; flex: 1; }
+.gstat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px; font-weight: 800;
+  color: var(--ink); line-height: 1; letter-spacing: -1px;
+}
+.gstat-lbl {
+  font-size: 10px; font-weight: 600;
+  color: rgba(15,15,15,.52); letter-spacing: 2px;
+  text-transform: uppercase; margin-top: 4px;
+}
+.gstat-div { width: 1px; height: 36px; background: rgba(15,15,15,.15); flex-shrink: 0; }
+
+/* ═══════════════════════════════
+   SHARED SECTION SHELL
+═══════════════════════════════ */
+.section-shell {
+  padding: var(--pad-y) var(--pad-x);
+}
+.section-shell > .container { /* no extra padding needed — container handles it */ }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 3.5px; text-transform: uppercase;
+  color: var(--gold2); margin-bottom: 14px;
+}
+.section-tag::before { content: ''; width: 20px; height: 1.5px; background: var(--gold); }
+.section-tag.no-line::before { display: none; }
+
+.section-h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 3.8vw, 48px);
+  font-weight: 800; color: var(--ink);
+  line-height: .97; letter-spacing: -1.5px; margin-bottom: 16px;
+}
+.section-h2 span { color: var(--gold); }
+.section-sub {
+  font-size: 15.5px; color: var(--muted);
+  line-height: 1.75; max-width: 500px;
+}
+
+/* ═══════════════════════════════
+   SERVICES  (white bg)
+═══════════════════════════════ */
+#services { background: var(--white); }
+
+.services-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--gap-col); align-items: end;
+  margin-bottom: 48px;
+}
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.svc {
+  background: var(--cream);
+  border-radius: 10px; padding: 28px 24px;
+  border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .25s, box-shadow .25s;
+}
+.svc::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--gold);
+  transform: scaleX(0); transition: transform .3s ease; transform-origin: left;
+}
+.svc:hover { transform: translateY(-5px); box-shadow: 0 18px 48px rgba(15,15,15,.09); }
+.svc:hover::after { transform: scaleX(1); }
+.svc.featured { background: var(--ink); border-color: var(--ink); }
+.svc.featured::after { transform: scaleX(1); }
+.svc-icon { font-size: 28px; margin-bottom: 14px; }
+.svc-name {
+  font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+  color: var(--ink); letter-spacing: -.3px; margin-bottom: 8px;
+}
+.svc.featured .svc-name { color: #fff; }
+.svc-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; flex: 1; }
+.svc.featured .svc-desc { color: rgba(255,255,255,.42); }
+.svc-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold2); }
+.svc.featured .svc-tag { color: var(--gold-lt); }
+
+/* ═══════════════════════════════
+   PROCESS  (cream bg)
+═══════════════════════════════ */
+#process { background: var(--cream); }
+
+.process-header { text-align: center; margin-bottom: 56px; }
+
+.process-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.proc-step {
+  background: var(--white);
+  padding: 36px 26px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  position: relative;
+  transition: background .25s, transform .25s;
+}
+.proc-step:first-child { border-top: 3px solid var(--gold); }
+.proc-step:hover { background: var(--cream2); transform: translateY(-3px); }
+.proc-num {
+  font-family: 'Syne', sans-serif; font-size: 52px; font-weight: 800;
+  color: rgba(15,15,15,.05); line-height: 1;
+  position: absolute; top: 14px; right: 18px; letter-spacing: -2px;
+}
+.proc-icon { font-size: 26px; margin-bottom: 14px; }
+.proc-title {
+  font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--ink); letter-spacing: -.3px; margin-bottom: 8px;
+}
+.proc-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ═══════════════════════════════
+   OFFER BAND  (ink bg, edge-to-edge)
+═══════════════════════════════ */
+.offer-band {
+  background: var(--ink);
+  padding: 80px var(--pad-x);
+  position: relative; overflow: hidden;
+}
+.offer-band::before {
+  content: 'YES.'; position: absolute;
+  right: -20px; top: -20px;
+  font-family: 'Syne', sans-serif; font-size: 220px; font-weight: 800;
+  color: rgba(255,255,255,.025); letter-spacing: -10px;
+  pointer-events: none; line-height: 1;
+}
+.offer-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 60px; align-items: center;
+}
+.offer-title {
+  font-family: 'Literata', serif;
+  font-size: clamp(26px, 3.5vw, 44px);
+  font-weight: 700; color: #fff;
+  line-height: 1.12; margin-bottom: 20px; font-style: italic;
+}
+.offer-title span { color: var(--gold); font-style: normal; }
+.offer-perks { display: flex; flex-direction: column; gap: 10px; }
+.offer-perk {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 500; color: rgba(255,255,255,.6);
+}
+.offer-perk::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+.offer-cta {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 16px; text-align: center; flex-shrink: 0;
+  min-width: 200px;
+}
+.offer-cta-lbl {
+  font-size: 10px; font-weight: 700; color: rgba(255,255,255,.3);
+  letter-spacing: 3px; text-transform: uppercase;
+}
+.offer-phone {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--gold-lt); text-decoration: none;
+  letter-spacing: -.5px; transition: color .2s;
+}
+.offer-phone:hover { color: #fff; }
+.offer-disc {
+  font-size: 10px; color: rgba(255,255,255,.2);
+  line-height: 1.6; max-width: 180px; text-align: center;
+}
+
+/* ═══════════════════════════════
+   WHY RAHUL  (white bg)
+═══════════════════════════════ */
+#why { background: var(--white); }
+
+.why-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--gap-col); align-items: start;
+}
+
+/* LEFT card */
+.why-card {
+  background: var(--cream); border-radius: 12px;
+  padding: 44px 36px; border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.why-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+}
+.why-agent-init {
+  width: 68px; height: 68px; border-radius: 10px; background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800;
+  color: var(--gold); margin-bottom: 18px;
+}
+.why-agent-name {
+  font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800;
+  color: var(--ink); letter-spacing: -.5px; line-height: 1.1; margin-bottom: 4px;
+}
+.why-agent-title {
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px;
+}
+.why-lic {
+  display: inline-block;
+  background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.25);
+  color: var(--gold2); font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; padding: 6px 14px; border-radius: 50px;
+  margin-bottom: 24px;
+}
+.why-stats-g {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.why-stat-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px 12px;
+}
+.wsn { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--gold2); line-height: 1; }
+.wsl { font-size: 9.5px; font-weight: 600; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+
+/* RIGHT points */
+.why-points-col { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; }
+.why-point { display: flex; gap: 16px; align-items: flex-start; }
+.why-point-icon {
+  width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+  background: var(--cream); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.why-point-title {
+  font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--ink); letter-spacing: -.2px; margin-bottom: 5px;
+}
+.why-point-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ═══════════════════════════════
+   CONTACT  (cream2 bg)
+═══════════════════════════════ */
+#contact { background: var(--cream2); }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--gap-col); align-items: start;
+}
+.contact-perks { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.contact-perk {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 500; color: var(--text);
+}
+.contact-perk::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+.contact-form-card {
+  background: var(--white); border-radius: 12px;
+  padding: 36px 32px; border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+}
+
+/* ═══════════════════════════════
+   FAQ  (white bg)
+═══════════════════════════════ */
+#faq { background: var(--white); }
+
+.faq-header { text-align: center; margin-bottom: 48px; }
+.faq-inner-content { max-width: 720px; margin: 0 auto; }
+
+.faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+.faq-q {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 700; color: var(--ink);
+  cursor: pointer; display: flex; justify-content: space-between;
+  align-items: center; gap: 16px; user-select: none; letter-spacing: -.2px;
+}
+.faq-q .arr { font-size: 22px; color: var(--gold); transition: transform .3s; flex-shrink: 0; }
+.faq-item.open .faq-q .arr { transform: rotate(45deg); }
+.faq-a {
+  font-size: 14px; color: var(--muted); line-height: 1.75;
+  max-height: 0; overflow: hidden;
+  transition: max-height .4s ease, margin-top .3s;
+}
+.faq-item.open .faq-a { max-height: 300px; margin-top: 14px; }
+
+/* ═══════════════════════════════
+   FOOTER  (ink bg, edge-to-edge)
+═══════════════════════════════ */
+footer {
+  background: var(--ink);
+  padding: 56px var(--pad-x) 32px;
+}
+.footer-inner {
+  max-width: var(--max-w); margin: 0 auto;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  gap: var(--gap-col); margin-bottom: 40px; padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.footer-brand-name {
+  font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800;
+  color: #fff; letter-spacing: -.4px; margin-bottom: 10px;
+}
+.footer-brand-name span { color: var(--gold); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,.3); line-height: 1.7; margin-bottom: 16px; max-width: 260px; }
+.footer-lic { font-size: 11px; color: rgba(255,255,255,.18); line-height: 1.85; }
+.footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.25); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { font-size: 13px; color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+.footer-col a:hover { color: var(--gold-lt); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px;
+}
+.footer-copy { font-size: 11.5px; color: rgba(255,255,255,.17); }
+.footer-copy span { color: var(--gold); }
+
+/* ═══════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════ */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.vis { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+@media (max-width: 1024px) {
+  :root { --pad-x: 32px; --gap-col: 48px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  :root { --pad-x: 20px; --pad-y: 64px; --gap-col: 36px; }
+  #hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 56px var(--pad-x); }
+  .hero-right { padding: 48px var(--pad-x); border-left: none; border-top: 1px solid var(--border); }
+  .services-intro { grid-template-columns: 1fr; gap: 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .offer-inner { grid-template-columns: 1fr; gap: 36px; }
+  .offer-cta { align-items: flex-start; text-align: left; }
+  .why-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .nav-links { display: none; }
+  .topbar-left { display: none; }
+  .gold-bar-inner { justify-content: space-around; }
+}
+@media (max-width: 480px) {
+  .trust-grid { grid-template-columns: 1fr; }
+  .why-stats-g { grid-template-columns: 1fr 1fr; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ░░░ TOP BAR ░░░ -->
+<div class="topbar">
+  <div class="topbar-left">🇨🇦 Ontario Licensed · Rahul Kambhampati · Mortgage Agent Level 2 · Lic# M24001611</div>
+  <div class="topbar-right">
+    <a class="topbar-phone" href="tel:4374279868">📞 437-427-9868</a>
+    <a class="topbar-ig" href="https://instagram.com/AgentRahul_" target="_blank">@AgentRahul_</a>
+    <span class="topbar-sep">·</span>
+    <span class="topbar-lic">Lic# M24001611</span>
+  </div>
+</div>
+
+<!-- ░░░ NAV ░░░ -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-main">Talk to <span>Rahul</span></div>
+    <div class="nav-logo-sub">Ontario Mortgage Agent</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="nav-btn" href="#contact">Free Consultation</a>
+</nav>
+
+<!-- ░░░ HERO ░░░ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-pattern"></div>
+    <div class="hero-text-inner">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-txt">Ontario Homeowners · All Credit Welcome</span>
+      </div>
+      <h1 class="hero-h1">
+        When the Bank<br>
+        Says <span class="gold">No —</span><br>
+        <span class="italic">Rahul Says Yes.</span>
+      </h1>
+      <p class="hero-tagline">
+        Private mortgages, second mortgages, debt consolidation and reverse mortgages.
+        <strong>Fast approvals. All credit types. No income verification needed.</strong>
+      </p>
+      <div class="trust-grid">
+        <div class="trust-item"><span class="ico">⚡</span><span class="txt">Approved in 24–48 hrs</span></div>
+        <div class="trust-item"><span class="ico">🏡</span><span class="txt">Appraisal fee reimbursed</span></div>
+        <div class="trust-item"><span class="ico">🕐</span><span class="txt">No payments up to 12 mo*</span></div>
+        <div class="trust-item"><span class="ico">📋</span><span class="txt">All credit types welcome</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-gold" href="#contact">Get a Free Quote →</a>
+        <a class="btn-ghost" href="tel:4374279868">📞 Call Now</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="form-card-title">Check Your Eligibility</div>
+    <div class="form-card-sub">Free, no-obligation. Hear back within the hour.</div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" type="text" placeholder="Your full name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input class="form-input" type="tel" placeholder="(416) 000-0000">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" type="email" placeholder="you@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">I'm Looking For</label>
+      <select class="form-select">
+        <option value="">Select a service...</option>
+        <option>Private Mortgage</option>
+        <option>Second Mortgage</option>
+        <option>Debt Consolidation Mortgage</option>
+        <option>Reverse Mortgage</option>
+        <option>Private Mortgage Renewal</option>
+      </select>
+    </div>
+    <button class="form-submit" onclick="handleSubmit()">Get My Free Consultation →</button>
+    <p class="form-privacy">🔒 Your info is private. No spam. Ever.</p>
+  </div>
+</section>
+
+<!-- ░░░ GOLD STATS BAR ░░░ -->
+<div class="gold-bar">
+  <div class="gold-bar-inner">
+    <div class="gstat"><div class="gstat-num">24–48H</div><div class="gstat-lbl">Fast Approval</div></div>
+    <div class="gstat-div"></div>
+    <div class="gstat"><div class="gstat-num">12 MO</div><div class="gstat-lbl">No Payments Option*</div></div>
+    <div class="gstat-div"></div>
+    <div class="gstat"><div class="gstat-num">FREE</div><div class="gstat-lbl">Appraisal Reimbursed</div></div>
+    <div class="gstat-div"></div>
+    <div class="gstat"><div class="gstat-num">ALL</div><div class="gstat-lbl">Credit Types Welcome</div></div>
+    <div class="gstat-div"></div>
+    <div class="gstat"><div class="gstat-num">$0</div><div class="gstat-lbl">Cost to Apply</div></div>
+  </div>
+</div>
+
+<!-- ░░░ SERVICES ░░░ -->
+<div class="section-shell" id="services" style="background:var(--white);">
+  <div class="container">
+    <div class="services-intro">
+      <div>
+        <div class="section-tag reveal">Services</div>
+        <h2 class="section-h2 reveal d1">Solutions banks<br><span>won't offer.</span></h2>
+      </div>
+      <p class="section-sub reveal d2">Whether your credit isn't perfect, your income is hard to verify, or the bank simply said no — there is a mortgage solution for your exact situation.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal">
+        <span class="svc-icon">🏠</span>
+        <div class="svc-name">Private Mortgage</div>
+        <div class="svc-desc">Funded by private lenders — not banks. Ideal if you've been declined, have damaged credit, or need funds fast.</div>
+        <div class="svc-tag">Fast Approval</div>
+      </div>
+      <div class="svc reveal d1">
+        <span class="svc-icon">🔑</span>
+        <div class="svc-name">Second Mortgage</div>
+        <div class="svc-desc">Access your home equity without touching your first mortgage. Use the cash for anything you need.</div>
+        <div class="svc-tag">Keep Your 1st Mortgage</div>
+      </div>
+      <div class="svc featured reveal d2">
+        <span class="svc-icon">💸</span>
+        <div class="svc-name">Debt Consolidation</div>
+        <div class="svc-desc">Roll high-interest debt into one low-rate mortgage. One payment. Lower rate. Total control.</div>
+        <div class="svc-tag">Lower Your Rate</div>
+      </div>
+      <div class="svc reveal d1">
+        <span class="svc-icon">🌿</span>
+        <div class="svc-name">Reverse Mortgage</div>
+        <div class="svc-desc">Homeowners 55+ can access tax-free cash while staying home — no monthly payments required.</div>
+        <div class="svc-tag">For Homeowners 55+</div>
+      </div>
+      <div class="svc reveal d2">
+        <span class="svc-icon">🔄</span>
+        <div class="svc-name">Private Mortgage Renewal</div>
+        <div class="svc-desc">Your mortgage coming up for renewal? Get a better rate and terms before your lender resets them.</div>
+        <div class="svc-tag">Better Terms</div>
+      </div>
+      <div class="svc reveal d3" style="align-items:flex-start;justify-content:space-between;">
+        <span class="svc-icon">🤝</span>
+        <div class="svc-name">Not sure which fits?</div>
+        <div class="svc-desc">Rahul will find the right solution for your situation — completely free.</div>
+        <a class="btn-gold" href="#contact" style="font-size:13px;padding:11px 22px;margin-top:auto;">Talk to Rahul →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░ PROCESS ░░░ -->
+<div class="section-shell" id="process" style="background:var(--cream);">
+  <div class="container">
+    <div class="process-header">
+      <div class="section-tag no-line reveal" style="justify-content:center;">Process</div>
+      <h2 class="section-h2 reveal d1" style="text-align:center;">Approved in <span>4 steps.</span></h2>
+    </div>
+    <div class="process-grid">
+      <div class="proc-step reveal">
+        <div class="proc-num">01</div>
+        <div class="proc-icon">📋</div>
+        <div class="proc-title">Fill the Form</div>
+        <div class="proc-desc">Takes 60 seconds. Tell us your situation — no credit check required to get started.</div>
+      </div>
+      <div class="proc-step reveal d1">
+        <div class="proc-num">02</div>
+        <div class="proc-icon">🔍</div>
+        <div class="proc-title">Rahul Reviews</div>
+        <div class="proc-desc">Rahul personally reviews your file and identifies the best lender and solution for you.</div>
+      </div>
+      <div class="proc-step reveal d2">
+        <div class="proc-num">03</div>
+        <div class="proc-icon">✅</div>
+        <div class="proc-title">Get Approved</div>
+        <div class="proc-desc">Receive your approval in as little as 24–48 hours. Rahul walks you through every step.</div>
+      </div>
+      <div class="proc-step reveal d3">
+        <div class="proc-num">04</div>
+        <div class="proc-icon">💰</div>
+        <div class="proc-title">Get Funded</div>
+        <div class="proc-desc">Funds are transferred. Enjoy up to 12 months with no payments if eligible.*</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░ OFFER BAND ░░░ -->
+<div class="offer-band">
+  <div class="offer-inner">
+    <div>
+      <h2 class="offer-title">No payments for up to<br><span>12 months.</span> Appraisal on us.</h2>
+      <div class="offer-perks">
+        <div class="offer-perk">Interest prepaid from mortgage advance</div>
+        <div class="offer-perk">Subject to lender approval</div>
+        <div class="offer-perk">Appraisal fee fully reimbursed</div>
+        <div class="offer-perk">All credit types welcome</div>
+        <div class="offer-perk">No income verification required</div>
+      </div>
+    </div>
+    <div class="offer-cta">
+      <div class="offer-cta-lbl">Call or Text Today</div>
+      <a class="offer-phone" href="tel:4374279868">437-427-9868</a>
+      <a class="btn-gold" href="#contact">Get Started Free →</a>
+      <p class="offer-disc">*Interest prepaid from mortgage advance. Subject to lender approval.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░ WHY RAHUL ░░░ -->
+<div class="section-shell" id="why" style="background:var(--white);">
+  <div class="container">
+    <div class="why-grid">
+      <!-- LEFT: agent card -->
+      <div class="why-card reveal">
+        <div class="why-agent-init">RK</div>
+        <div class="why-agent-name">Rahul Kambhampati</div>
+        <div class="why-agent-title">Mortgage Agent · Level 2</div>
+        <div class="why-lic">Lic# M24001611 · FSRA Regulated · Ontario</div>
+        <div class="why-stats-g">
+          <div class="why-stat-card"><div class="wsn">24HR</div><div class="wsl">Response Time</div></div>
+          <div class="why-stat-card"><div class="wsn">ALL</div><div class="wsl">Credit Types</div></div>
+          <div class="why-stat-card"><div class="wsn">5</div><div class="wsl">Services</div></div>
+          <div class="why-stat-card"><div class="wsn">$0</div><div class="wsl">To Consult</div></div>
+        </div>
+      </div>
+      <!-- RIGHT: points -->
+      <div class="reveal d1">
+        <div class="section-tag">Why Rahul</div>
+        <h2 class="section-h2">The agent who<br><span>works for you.</span></h2>
+        <div class="why-points-col">
+          <div class="why-point">
+            <div class="why-point-icon">🎯</div>
+            <div>
+              <div class="why-point-title">You're More Than a Credit Score</div>
+              <div class="why-point-desc">Banks see numbers. Rahul sees your full picture and finds lenders who do the same — no matter your credit history.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">⚡</div>
+            <div>
+              <div class="why-point-title">Lightning-Fast Approvals</div>
+              <div class="why-point-desc">No waiting weeks. Most clients receive approval in as little as 24–48 hours so you can move fast.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">🤝</div>
+            <div>
+              <div class="why-point-title">You Talk Directly to Rahul</div>
+              <div class="why-point-desc">No call centers. No hand-offs. You deal with Rahul directly from first call to funded — every time.</div>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">🔒</div>
+            <div>
+              <div class="why-point-title">Licensed & Regulated in Ontario</div>
+              <div class="why-point-desc">Fully licensed Mortgage Agent Level 2, regulated by FSRA. Your investment is protected at every step.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░ CONTACT ░░░ -->
+<div class="section-shell" id="contact" style="background:var(--cream2);">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-tag reveal">Free Consultation</div>
+        <h2 class="section-h2 reveal d1">Get your answer<br><span>today.</span></h2>
+        <p class="section-sub reveal d2">Tell Rahul your situation — no commitment required. Most clients hear back within the hour.</p>
+        <div class="contact-perks reveal d2">
+          <div class="contact-perk">No payments up to 12 months*</div>
+          <div class="contact-perk">Appraisal fee reimbursed</div>
+          <div class="contact-perk">Approved in 24–48 hours</div>
+          <div class="contact-perk">All credit types welcome</div>
+          <div class="contact-perk">No income verification required</div>
+          <div class="contact-perk">Zero cost to apply</div>
+        </div>
+      </div>
+      <div class="contact-form-card reveal d1">
+        <div class="form-card-title">Let's Talk</div>
+        <div class="form-card-sub">Rahul personally reviews every submission.</div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" type="tel" placeholder="(416) 000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Needed</label>
+          <select class="form-select">
+            <option value="">Select a service...</option>
+            <option>Private Mortgage</option>
+            <option>Second Mortgage</option>
+            <option>Debt Consolidation Mortgage</option>
+            <option>Reverse Mortgage</option>
+            <option>Private Mortgage Renewal</option>
+            <option>Not Sure — Help Me Choose</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Best Time to Call</label>
+          <select class="form-select">
+            <option value="">Select a time...</option>
+            <option>Morning (9am–12pm)</option>
+            <option>Afternoon (12pm–5pm)</option>
+            <option>Evening (5pm–8pm)</option>
+            <option>Anytime</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send My Free Request →</button>
+        <p class="form-privacy">🔒 100% private. Rahul will personally reach out. No spam.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░ FAQ ░░░ -->
+<div class="section-shell" id="faq" style="background:var(--white);">
+  <div class="container">
+    <div class="faq-header">
+      <div class="section-tag no-line reveal" style="justify-content:center;">FAQ</div>
+      <h2 class="section-h2 reveal d1" style="text-align:center;">Common <span>questions.</span></h2>
+    </div>
+    <div class="faq-inner-content">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">What is a private mortgage and how is it different from a bank mortgage? <span class="arr">+</span></div>
+        <div class="faq-a">A private mortgage is funded by private investors or companies rather than banks or credit unions. They have more flexible approval criteria — ideal if your credit is damaged, you're self-employed, or you've been declined by a traditional lender. Rates are typically higher but approval is much faster.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">What does "no payments for 12 months" actually mean? <span class="arr">+</span></div>
+        <div class="faq-a">The interest that would normally be due during the first 12 months is prepaid from the mortgage advance itself. You receive your funds and don't have to make any payments for up to 12 months. This is subject to lender approval and your specific situation.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">How fast can I get approved? <span class="arr">+</span></div>
+        <div class="faq-a">In most cases, you can receive an approval decision within 24–48 hours of submitting your application. Funding typically follows within a few business days depending on your situation and the lender.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Does my credit score matter? <span class="arr">+</span></div>
+        <div class="faq-a">Not the way it matters at a bank. Private lenders primarily focus on the equity in your home rather than your credit score. Even if your credit is damaged or non-existent, you may still qualify based on your property's value.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Is the consultation really free? <span class="arr">+</span></div>
+        <div class="faq-a">Absolutely. There is zero cost to speak with Rahul and explore your options. You'll receive honest advice about what you qualify for before any commitment is made.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">Who is Rahul and why should I trust him? <span class="arr">+</span></div>
+        <div class="faq-a">Rahul Kambhampati is a licensed Mortgage Agent Level 2 in Ontario (License #M24001611), regulated by FSRA. He works directly with clients — no call centers, no hand-offs — and specializes in mortgage solutions for Ontarians who need flexible, fast financing.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░ FOOTER ░░░ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Talk to <span>Rahul</span></div>
+        <p class="footer-tagline">When the Bank Says No — Rahul Says Yes. Ontario's trusted mortgage agent.</p>
+        <div class="footer-lic">
+          Rahul Kambhampati · Mortgage Agent Level 2<br>
+          License# M24001611 · Regulated by FSRA, Ontario<br>
+          *Interest prepaid from mortgage advance. Subject to lender approval.
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <ul>
+          <li><a href="#services">Private Mortgage</a></li>
+          <li><a href="#services">Second Mortgage</a></li>
+          <li><a href="#services">Debt Consolidation</a></li>
+          <li><a href="#services">Reverse Mortgage</a></li>
+          <li><a href="#services">Private Renewal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="tel:4374279868">📞 437-427-9868</a></li>
+          <li><a href="https://instagram.com/AgentRahul_" target="_blank">📱 @AgentRahul_</a></li>
+          <li><a href="#contact">✉️ Free Consultation</a></li>
+          <li><a href="#">🌐 talktoRahul.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 talktoRahul.com · <span>Rahul Kambhampati</span> · Mortgage Agent Level 2 · Lic# M24001611</div>
+      <div class="footer-copy">Regulated by FSRA · Ontario, Canada</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+function handleSubmit() {
+  alert('Thank you! Rahul will personally reach out within the hour. You can also call or text directly: 437-427-9868');
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* Shrink nav slightly on scroll */
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.height = window.scrollY > 80 ? '62px' : 'var(--nav-h)';
+});
+</script>
+</body>
+</html>
