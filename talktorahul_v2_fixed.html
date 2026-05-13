@@ -261,6 +261,41 @@ nav {
 }
 .form-input:focus, .form-select:focus { border-color: var(--gold); }
 .form-select { cursor: pointer; }
+.form-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+[data-fs-field][aria-invalid='true'] {
+  border-color: #B42318;
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, .08);
+}
+.form-field-error {
+  display: none;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #B42318;
+  line-height: 1.5;
+}
+.form-field-error[data-fs-active] { display: block; }
+.form-status {
+  display: none;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.form-status[data-fs-active] { display: block; }
+.form-status--success {
+  color: #1F5A37;
+  background: #EEF8F1;
+  border: 1px solid #CBE6D3;
+}
+.form-status--error {
+  color: #7A1F1A;
+  background: #FFF3F1;
+  border: 1px solid #F2CFCA;
+}
 .form-submit {
   width: 100%; background: var(--ink); color: #fff;
   font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
@@ -268,6 +303,11 @@ nav {
   border: none; cursor: pointer; transition: all .2s; margin-top: 6px;
 }
 .form-submit:hover { background: var(--gold); color: var(--ink); transform: translateY(-1px); }
+.form-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
 .form-privacy {
   font-size: 10.5px; color: var(--muted);
   text-align: center; margin-top: 10px; line-height: 1.6;
@@ -709,31 +749,47 @@ footer {
   <div class="hero-right">
     <div class="form-card-title">Check Your Eligibility</div>
     <div class="form-card-sub">Free, no-obligation. Hear back within the hour.</div>
-    <div class="form-group">
-      <label class="form-label">Full Name</label>
-      <input class="form-input" type="text" placeholder="Your full name">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Phone Number</label>
-      <input class="form-input" type="tel" placeholder="(416) 000-0000">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Email Address</label>
-      <input class="form-input" type="email" placeholder="you@email.com">
-    </div>
-    <div class="form-group">
-      <label class="form-label">I'm Looking For</label>
-      <select class="form-select">
-        <option value="">Select a service...</option>
-        <option>Private Mortgage</option>
-        <option>Second Mortgage</option>
-        <option>Debt Consolidation Mortgage</option>
-        <option>Reverse Mortgage</option>
-        <option>Private Mortgage Renewal</option>
-      </select>
-    </div>
-    <button class="form-submit" onclick="handleSubmit()">Get My Free Consultation →</button>
-    <p class="form-privacy">🔒 Your info is private. No spam. Ever.</p>
+    <form id="hero-form" class="lead-form" action="https://formspree.io/f/xgodbovl" method="POST">
+      <input type="hidden" name="form_name" value="Hero Eligibility Form">
+      <input type="hidden" name="lead_source" value="Hero Panel">
+      <input type="hidden" name="_subject" value="New Talk to Rahul lead - Hero">
+      <div class="form-status form-status--success" data-fs-success aria-live="polite">
+        Thanks. Rahul has your request and will personally reach out shortly.
+      </div>
+      <div class="form-status form-status--error" data-fs-error aria-live="polite">
+        We couldn't send your request just now. Please call or text Rahul directly at 437-427-9868.
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="hero-full-name">Full Name</label>
+        <input class="form-input" id="hero-full-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required data-fs-field>
+        <span class="form-field-error" data-fs-error="name"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="hero-phone">Phone Number</label>
+        <input class="form-input" id="hero-phone" name="phone" type="tel" placeholder="(416) 000-0000" autocomplete="tel" inputmode="tel" required data-fs-field>
+        <span class="form-field-error" data-fs-error="phone"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="hero-email">Email Address</label>
+        <input class="form-input" id="hero-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" data-fs-field>
+        <span class="form-field-error" data-fs-error="email"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="hero-service">I'm Looking For</label>
+        <select class="form-select" id="hero-service" name="service_needed" required data-fs-field>
+          <option value="">Select a service...</option>
+          <option value="Private Mortgage">Private Mortgage</option>
+          <option value="Second Mortgage">Second Mortgage</option>
+          <option value="Debt Consolidation Mortgage">Debt Consolidation Mortgage</option>
+          <option value="Reverse Mortgage">Reverse Mortgage</option>
+          <option value="Private Mortgage Renewal">Private Mortgage Renewal</option>
+          <option value="Not Sure - Help Me Choose">Not Sure - Help Me Choose</option>
+        </select>
+        <span class="form-field-error" data-fs-error="service_needed"></span>
+      </div>
+      <button class="form-submit" type="submit" data-fs-submit-btn>Get My Free Consultation →</button>
+      <p class="form-privacy">🔒 Your info is private. No spam. Ever.</p>
+    </form>
   </div>
 </section>
 
@@ -937,42 +993,63 @@ footer {
       <div class="contact-form-card reveal d1">
         <div class="form-card-title">Let's Talk</div>
         <div class="form-card-sub">Rahul personally reviews every submission.</div>
-        <div class="form-group">
-          <label class="form-label">Full Name</label>
-          <input class="form-input" type="text" placeholder="Your full name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone Number</label>
-          <input class="form-input" type="tel" placeholder="(416) 000-0000">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input class="form-input" type="email" placeholder="you@email.com">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Service Needed</label>
-          <select class="form-select">
-            <option value="">Select a service...</option>
-            <option>Private Mortgage</option>
-            <option>Second Mortgage</option>
-            <option>Debt Consolidation Mortgage</option>
-            <option>Reverse Mortgage</option>
-            <option>Private Mortgage Renewal</option>
-            <option>Not Sure — Help Me Choose</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Best Time to Call</label>
-          <select class="form-select">
-            <option value="">Select a time...</option>
-            <option>Morning (9am–12pm)</option>
-            <option>Afternoon (12pm–5pm)</option>
-            <option>Evening (5pm–8pm)</option>
-            <option>Anytime</option>
-          </select>
-        </div>
-        <button class="form-submit" onclick="handleSubmit()">Send My Free Request →</button>
-        <p class="form-privacy">🔒 100% private. Rahul will personally reach out. No spam.</p>
+        <form id="contact-form" class="lead-form" action="https://formspree.io/f/xgodbovl" method="POST">
+          <input type="hidden" name="form_name" value="Contact Section Form">
+          <input type="hidden" name="lead_source" value="Contact Section">
+          <input type="hidden" name="_subject" value="New Talk to Rahul lead - Contact">
+          <div class="form-status form-status--success" data-fs-success aria-live="polite">
+            Thanks. Rahul has your request and will personally reach out shortly.
+          </div>
+          <div class="form-status form-status--error" data-fs-error aria-live="polite">
+            We couldn't send your request just now. Please call or text Rahul directly at 437-427-9868.
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-full-name">Full Name</label>
+            <input class="form-input" id="contact-full-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required data-fs-field>
+            <span class="form-field-error" data-fs-error="name"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-phone">Phone Number</label>
+            <input class="form-input" id="contact-phone" name="phone" type="tel" placeholder="(416) 000-0000" autocomplete="tel" inputmode="tel" required data-fs-field>
+            <span class="form-field-error" data-fs-error="phone"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-email">Email Address</label>
+            <input class="form-input" id="contact-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" data-fs-field>
+            <span class="form-field-error" data-fs-error="email"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-service">Service Needed</label>
+            <select class="form-select" id="contact-service" name="service_needed" required data-fs-field>
+              <option value="">Select a service...</option>
+              <option value="Private Mortgage">Private Mortgage</option>
+              <option value="Second Mortgage">Second Mortgage</option>
+              <option value="Debt Consolidation Mortgage">Debt Consolidation Mortgage</option>
+              <option value="Reverse Mortgage">Reverse Mortgage</option>
+              <option value="Private Mortgage Renewal">Private Mortgage Renewal</option>
+              <option value="Not Sure - Help Me Choose">Not Sure - Help Me Choose</option>
+            </select>
+            <span class="form-field-error" data-fs-error="service_needed"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-best-time">Best Time to Call</label>
+            <select class="form-select" id="contact-best-time" name="best_time_to_call" data-fs-field>
+              <option value="">Select a time...</option>
+              <option value="Morning (9am-12pm)">Morning (9am-12pm)</option>
+              <option value="Afternoon (12pm-5pm)">Afternoon (12pm-5pm)</option>
+              <option value="Evening (5pm-8pm)">Evening (5pm-8pm)</option>
+              <option value="Anytime">Anytime</option>
+            </select>
+            <span class="form-field-error" data-fs-error="best_time_to_call"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-details">Tell Rahul About Your Situation</label>
+            <textarea class="form-input form-textarea" id="contact-details" name="message" placeholder="Any urgency, rough mortgage amount, or background Rahul should know?" data-fs-field></textarea>
+            <span class="form-field-error" data-fs-error="message"></span>
+          </div>
+          <button class="form-submit" type="submit" data-fs-submit-btn>Send My Free Request →</button>
+          <p class="form-privacy">🔒 100% private. Rahul will personally reach out. No spam.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -1061,13 +1138,125 @@ function toggleFaq(el) {
   document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
   if (!isOpen) item.classList.add('open');
 }
-function handleSubmit() {
-  alert('Thank you! Rahul will personally reach out within the hour. You can also call or text directly: 437-427-9868');
-}
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
 }, { threshold: .1 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgodbovl';
+const FORM_ERROR_MESSAGES = {
+  name: 'Please enter your full name.',
+  phone: 'Please enter your phone number.',
+  email: 'Please enter a valid email address.',
+  service_needed: 'Please choose a service.',
+  best_time_to_call: 'Please choose the best time to call.',
+  message: 'Please share a few details before submitting.'
+};
+
+function clearFormState(form) {
+  const statusNodes = form.querySelectorAll('[data-fs-success], [data-fs-error]');
+  const fieldErrors = form.querySelectorAll('[data-fs-error]');
+  const fields = form.querySelectorAll('[data-fs-field]');
+
+  statusNodes.forEach(node => {
+    node.removeAttribute('data-fs-active');
+    if (!node.hasAttribute('data-fs-success')) node.textContent = '';
+  });
+
+  fieldErrors.forEach(node => {
+    if (!node.hasAttribute('data-fs-error') || !node.dataset.fsError) return;
+    node.removeAttribute('data-fs-active');
+    node.textContent = '';
+  });
+
+  fields.forEach(field => field.removeAttribute('aria-invalid'));
+}
+
+function setFormStatus(form, type, message) {
+  const target = form.querySelector(type === 'success' ? '[data-fs-success]' : '.form-status--error');
+  if (!target) return;
+  if (type === 'error' && message) target.textContent = message;
+  target.setAttribute('data-fs-active', '');
+}
+
+function setFieldError(form, fieldName, message) {
+  const field = form.querySelector(`[name="${fieldName}"]`);
+  const errorNode = form.querySelector(`[data-fs-error="${fieldName}"]`);
+  if (field) field.setAttribute('aria-invalid', 'true');
+  if (errorNode) {
+    errorNode.textContent = message;
+    errorNode.setAttribute('data-fs-active', '');
+  }
+}
+
+function validateForm(form) {
+  const fields = Array.from(form.querySelectorAll('[data-fs-field]'));
+  let isValid = true;
+
+  fields.forEach(field => {
+    if (field.checkValidity()) return;
+    isValid = false;
+    const message = FORM_ERROR_MESSAGES[field.name] || field.validationMessage || 'Please check this field.';
+    setFieldError(form, field.name, message);
+  });
+
+  if (!isValid) setFormStatus(form, 'error', 'Please fix the highlighted fields and try again.');
+  return isValid;
+}
+
+document.querySelectorAll('.lead-form').forEach(form => {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    clearFormState(form);
+
+    if (!validateForm(form)) return;
+
+    const submitButton = form.querySelector('[data-fs-submit-btn]');
+    const originalButtonText = submitButton ? submitButton.textContent : '';
+    const formData = new FormData(form);
+    formData.set('page_title', document.title);
+    formData.set('page_url', window.location.href);
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+    }
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' }
+      });
+
+      const payload = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        if (Array.isArray(payload.errors) && payload.errors.length) {
+          payload.errors.forEach(error => {
+            const fieldName = error.field || error.code || '';
+            const message = error.message || 'Please review this field.';
+            if (fieldName) setFieldError(form, fieldName, message);
+          });
+          setFormStatus(form, 'error', 'Please fix the highlighted fields and try again.');
+        } else {
+          setFormStatus(form, 'error', 'We could not send your request just now. Please call or text Rahul directly at 437-427-9868.');
+        }
+        return;
+      }
+
+      form.reset();
+      setFormStatus(form, 'success');
+    } catch (error) {
+      setFormStatus(form, 'error', 'We could not send your request just now. Please call or text Rahul directly at 437-427-9868.');
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    }
+  });
+});
 
 /* Shrink nav slightly on scroll */
 window.addEventListener('scroll', () => {
